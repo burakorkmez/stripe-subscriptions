@@ -46,9 +46,8 @@ export const Hero = () => {
 					</div>
 				</div>
 
-				{/* Hero cards sections */}
+				{/* Hero Image */}
 				<div className='z-10'>
-					{/* <HeroCards /> */}
 					<Image
 						src='/hero.png'
 						width={986}
@@ -58,8 +57,6 @@ export const Hero = () => {
 					/>
 				</div>
 
-				{/* Shadow effect */}
-				<div className='shadow'></div>
 			</section>
 		</div>
 	);
