@@ -9,20 +9,27 @@ import { checkAuthStatus } from './actions';
 
 const Page = () => {
   const router = useRouter();
-  const  {user } = useKindeBrowserClient();
-  const{data, isLoading} = useQuery({
+  const {user } = useKindeBrowserClient();
+  const {data} = useQuery({
     queryKey: ['checkAuthStatus'],
     queryFn: async() => await checkAuthStatus(),
   });
 
+
+  useEffect(() => { 
+    const paymentLink = localStorage.getItem("stripePaymentLink");
+    if(data?.success && paymentLink && user?.email) {
+      localStorage.removeItem("stripePaymentLink");
+      router.push(paymentLink + `?email=${user?.email}`);
+    }else if(data?.success === false) {
+      router.push('/');
+    }
+  }, [data, user, router]);
+
+
   if(data?.success) router.push('/');
   
 
-  useEffect(() => {
-    // Handle authentication callback
-    // After successful authentication, redirect to the dashboard or home page
-    router.push('/');
-  }, [router]);
 
   return (
     <div className="mt-20 w-full flex justify-center">

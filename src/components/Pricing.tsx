@@ -3,6 +3,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Check } from "lucide-react";
 import Link from "next/link";
+import PaymentLink from "@/components/PaymentLink";
 
 enum PopularPlanType {
 	NO = 0,
@@ -18,6 +19,7 @@ interface PricingProps {
 	benefitList: string[];
 	href: string;
 	billing: string;
+	paymentLink: string;
 }
 
 const pricingList: PricingProps[] = [
@@ -40,6 +42,7 @@ const pricingList: PricingProps[] = [
 		benefitList: ["4 Team member", "4 GB Storage", "Upto 6 pages", "Priority support", "lorem ipsum dolor"],
 		href: "/api/auth/login",
 		billing: "/month",
+		paymentLink: process.env.STRIPE_MONTHLY_PLAN,
 	},
 	{
 		title: "Enterprise",
@@ -50,6 +53,7 @@ const pricingList: PricingProps[] = [
 		benefitList: ["10 Team member", "8 GB Storage", "Upto 10 pages", "Priority support", "lorem ipsum dolor"],
 		href: "/api/auth/login",
 		billing: "/year",
+		paymentLink: process.env.STRIPE_YEARLY_PLAN,
 	},
 ];
 
@@ -95,9 +99,11 @@ export const Pricing = () => {
 						</CardHeader>
 
 						<CardContent>
-							<Link href={pricing.href} className={buttonVariants()}>
-								{pricing.buttonText}
-							</Link>
+							<PaymentLink
+								href={pricing.href}
+								text={pricing.buttonText}
+								paymentLink={pricing.paymentLink}>								
+							</PaymentLink>
 						</CardContent>
 
 						<hr className='w-4/5 m-auto mb-4' />
