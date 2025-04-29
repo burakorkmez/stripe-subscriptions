@@ -1,0 +1,106 @@
+import prisma from "@/db/prisma";
+import { stripe } from "@/lib/stripe";
+import Stripe from "stripe";
+
+const WEBHOOK_SECRET = process.env.STRIPE_WEBHOOK_SECRET!;
+
+export async function POST(req: Request) {
+  const body = await req.text();
+
+  const sig = req.headers.get("stripe-signature")!;
+  let event: Stripe.Event;
+
+  //try to get webhook signature
+  try {
+    event = stripe.webhooks.constructEvent(body, sig, WEBHOOK_SECRET);
+  } catch (err: any) {
+    console.log("Webhook Error:", err);
+    return new Response(`Webhook Error: ${err}`, { status: 400 });
+  }
+
+  
+  //if webhook is valid, handle the event
+  try {
+    switch (event.type) {
+        case "checkout.session.completed":
+            const session = await stripe.checkout.sessions.retrieve(
+                (event.data.object as Stripe.Checkout.Session).id,
+                {
+                    expand: ["line_items"],
+                }
+            );
+            const customerId = session.customer as string;
+            const customerDetails = session.customer_details;
+
+            if( customerDetails?.email){
+                const user = await prisma.user.findUnique({where: {email: customerDetails.email } });
+                if(!user){ throw new Error("User not found");}
+
+                //create a new stripe customer if they don't have one
+                if(!user.customerId){
+                    await prisma.user.update({
+                        where: {id: user.id},
+                        data: { customerId },
+                    });
+            }
+
+            const lineItems = session.line_items?.data ||[];
+
+            for (const item of lineItems){
+                const priceId = item.price?.id;
+                const isSubscription = item.price?.type === "recurring";
+
+                if(isSubscription){
+                    //subscription purchase
+                    let endDate = new Date();
+                    if(priceId === process.env.STRIPE_MONTHLY_PRICE_ID){
+                        endDate.setMonth(endDate.getMonth() + 1);
+                    }else if(priceId === process.env.STRIPE_YEARLY_PRICE_ID){
+                        endDate.setFullYear(endDate.getFullYear() + 1);
+                    }else{
+                        throw new Error("Invalid price ID");
+                    }
+                    
+                    //create a new subscription, or update existing one all with the upsert method
+                    await prisma.subscription.upsert({
+                        where: {userId: user.id!},
+                        create: {
+                            userId: user.id,
+                            startDate: new Date(),
+                            endDate: endDate,
+                            period: priceId === process.env.STRIPE_MONTHLY_PRICE_ID! ? "monthly" : "yearly",
+                            plan: "premium",
+                        },
+                        update: {
+                            plan: "premium",
+                            period: priceId === process.env.STRIPE_MONTHLY_PRICE_ID! ? "monthly" : "yearly",
+                            startDate: new Date(),
+                            endDate: endDate,
+                        },
+                        
+                    });
+
+
+                    //update user plan
+                    await prisma.user.update({
+                        where: {id: user.id},
+                        data: {
+                            plan: "premium",
+                        },
+                    });
+                }else{
+                    //one time purchase
+                }
+            }
+        }
+        break;
+
+        default:
+            console.log(`Unhandled event type ${event.type}`);
+    }
+  } catch (error) {
+    console.error("Error processing webhook:", error);
+    return new Response("Error processing webhook", { status: 500 });
+  }
+  return new Response("Webhook processed successfully", { status: 200 });
+}
