@@ -22,6 +22,9 @@ export async function POST(req: Request) {
   //if webhook is valid, handle the event
   try {
     switch (event.type) {
+
+
+
         case "checkout.session.completed":
             const session = await stripe.checkout.sessions.retrieve(
                 (event.data.object as Stripe.Checkout.Session).id,
@@ -81,19 +84,39 @@ export async function POST(req: Request) {
                         });
 
 
-                    //update user plan
-                    await prisma.user.update({
-                        where: {id: user.id},
-                        data: {
-                            plan: "premium",
-                        },
-                    });
-                }else{
-                    //one time purchase
+                        //update user plan
+                        await prisma.user.update({
+                            where: {id: user.id},
+                            data: {
+                                plan: "premium",
+                            },
+                        });
+                    }else{
+                        //one time purchase
+                    }
                 }
-            }
-        }
+            }   
         break;
+
+
+
+        case "customer.subscription.deleted":
+            const subscription = await stripe.subscriptions.retrieve((event.data.object as Stripe.Subscription).id);
+            const user = await prisma.user.findUnique({where: {stripeCustomerId: subscription.customer as string}});
+
+            if(user){
+                await prisma.user.update({
+                    where: { id: user.id },
+                    data: { plan: "free" },
+                });
+            }else{
+                console.log("User not found for subscription deletion event");
+                throw new Error("User not found for subscription deletion event");
+            }        
+        break;
+
+
+
 
         default:
             console.log(`Unhandled event type ${event.type}`);
