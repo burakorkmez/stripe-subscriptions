@@ -959,7 +959,7 @@ export namespace Prisma {
     name: string | null
     image: string | null
     plan: $Enums.Plan | null
-    customerId: string | null
+    stripeCustomerId: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -970,7 +970,7 @@ export namespace Prisma {
     name: string | null
     image: string | null
     plan: $Enums.Plan | null
-    customerId: string | null
+    stripeCustomerId: string | null
     createdAt: Date | null
     updatedAt: Date | null
   }
@@ -981,7 +981,7 @@ export namespace Prisma {
     name: number
     image: number
     plan: number
-    customerId: number
+    stripeCustomerId: number
     createdAt: number
     updatedAt: number
     _all: number
@@ -994,7 +994,7 @@ export namespace Prisma {
     name?: true
     image?: true
     plan?: true
-    customerId?: true
+    stripeCustomerId?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -1005,7 +1005,7 @@ export namespace Prisma {
     name?: true
     image?: true
     plan?: true
-    customerId?: true
+    stripeCustomerId?: true
     createdAt?: true
     updatedAt?: true
   }
@@ -1016,7 +1016,7 @@ export namespace Prisma {
     name?: true
     image?: true
     plan?: true
-    customerId?: true
+    stripeCustomerId?: true
     createdAt?: true
     updatedAt?: true
     _all?: true
@@ -1100,7 +1100,7 @@ export namespace Prisma {
     name: string | null
     image: string | null
     plan: $Enums.Plan
-    customerId: string | null
+    stripeCustomerId: string | null
     createdAt: Date
     updatedAt: Date
     _count: UserCountAggregateOutputType | null
@@ -1128,7 +1128,7 @@ export namespace Prisma {
     name?: boolean
     image?: boolean
     plan?: boolean
-    customerId?: boolean
+    stripeCustomerId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
     Subscription?: boolean | User$SubscriptionArgs<ExtArgs>
@@ -1142,12 +1142,12 @@ export namespace Prisma {
     name?: boolean
     image?: boolean
     plan?: boolean
-    customerId?: boolean
+    stripeCustomerId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
   }
 
-  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "name" | "image" | "plan" | "customerId" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+  export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "email" | "name" | "image" | "plan" | "stripeCustomerId" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
   export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     Subscription?: boolean | User$SubscriptionArgs<ExtArgs>
   }
@@ -1163,7 +1163,7 @@ export namespace Prisma {
       name: string | null
       image: string | null
       plan: $Enums.Plan
-      customerId: string | null
+      stripeCustomerId: string | null
       createdAt: Date
       updatedAt: Date
     }, ExtArgs["result"]["user"]>
@@ -1564,7 +1564,7 @@ export namespace Prisma {
     readonly name: FieldRef<"User", 'String'>
     readonly image: FieldRef<"User", 'String'>
     readonly plan: FieldRef<"User", 'Plan'>
-    readonly customerId: FieldRef<"User", 'String'>
+    readonly stripeCustomerId: FieldRef<"User", 'String'>
     readonly createdAt: FieldRef<"User", 'DateTime'>
     readonly updatedAt: FieldRef<"User", 'DateTime'>
   }
@@ -2996,7 +2996,7 @@ export namespace Prisma {
     name: 'name',
     image: 'image',
     plan: 'plan',
-    customerId: 'customerId',
+    stripeCustomerId: 'stripeCustomerId',
     createdAt: 'createdAt',
     updatedAt: 'updatedAt'
   };
@@ -3121,7 +3121,7 @@ export namespace Prisma {
     name?: StringNullableFilter<"User"> | string | null
     image?: StringNullableFilter<"User"> | string | null
     plan?: EnumPlanFilter<"User"> | $Enums.Plan
-    customerId?: StringNullableFilter<"User"> | string | null
+    stripeCustomerId?: StringNullableFilter<"User"> | string | null
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
     Subscription?: XOR<SubscriptionNullableScalarRelationFilter, SubscriptionWhereInput> | null
@@ -3133,7 +3133,7 @@ export namespace Prisma {
     name?: SortOrder
     image?: SortOrder
     plan?: SortOrder
-    customerId?: SortOrder
+    stripeCustomerId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     Subscription?: SubscriptionOrderByWithRelationInput
@@ -3142,17 +3142,17 @@ export namespace Prisma {
   export type UserWhereUniqueInput = Prisma.AtLeast<{
     id?: string
     email?: string
-    customerId?: string
     AND?: UserWhereInput | UserWhereInput[]
     OR?: UserWhereInput[]
     NOT?: UserWhereInput | UserWhereInput[]
     name?: StringNullableFilter<"User"> | string | null
     image?: StringNullableFilter<"User"> | string | null
     plan?: EnumPlanFilter<"User"> | $Enums.Plan
+    stripeCustomerId?: StringNullableFilter<"User"> | string | null
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
     Subscription?: XOR<SubscriptionNullableScalarRelationFilter, SubscriptionWhereInput> | null
-  }, "id" | "email" | "customerId">
+  }, "id" | "email">
 
   export type UserOrderByWithAggregationInput = {
     id?: SortOrder
@@ -3160,7 +3160,7 @@ export namespace Prisma {
     name?: SortOrder
     image?: SortOrder
     plan?: SortOrder
-    customerId?: SortOrder
+    stripeCustomerId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
     _count?: UserCountOrderByAggregateInput
@@ -3177,7 +3177,7 @@ export namespace Prisma {
     name?: StringNullableWithAggregatesFilter<"User"> | string | null
     image?: StringNullableWithAggregatesFilter<"User"> | string | null
     plan?: EnumPlanWithAggregatesFilter<"User"> | $Enums.Plan
-    customerId?: StringNullableWithAggregatesFilter<"User"> | string | null
+    stripeCustomerId?: StringNullableWithAggregatesFilter<"User"> | string | null
     createdAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
     updatedAt?: DateTimeWithAggregatesFilter<"User"> | Date | string
   }
@@ -3258,7 +3258,7 @@ export namespace Prisma {
     name?: string | null
     image?: string | null
     plan?: $Enums.Plan
-    customerId?: string | null
+    stripeCustomerId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     Subscription?: SubscriptionCreateNestedOneWithoutUserInput
@@ -3270,7 +3270,7 @@ export namespace Prisma {
     name?: string | null
     image?: string | null
     plan?: $Enums.Plan
-    customerId?: string | null
+    stripeCustomerId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
     Subscription?: SubscriptionUncheckedCreateNestedOneWithoutUserInput
@@ -3281,7 +3281,7 @@ export namespace Prisma {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
     plan?: EnumPlanFieldUpdateOperationsInput | $Enums.Plan
-    customerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     Subscription?: SubscriptionUpdateOneWithoutUserNestedInput
@@ -3292,7 +3292,7 @@ export namespace Prisma {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
     plan?: EnumPlanFieldUpdateOperationsInput | $Enums.Plan
-    customerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
     Subscription?: SubscriptionUncheckedUpdateOneWithoutUserNestedInput
@@ -3304,7 +3304,7 @@ export namespace Prisma {
     name?: string | null
     image?: string | null
     plan?: $Enums.Plan
-    customerId?: string | null
+    stripeCustomerId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -3314,7 +3314,7 @@ export namespace Prisma {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
     plan?: EnumPlanFieldUpdateOperationsInput | $Enums.Plan
-    customerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -3324,7 +3324,7 @@ export namespace Prisma {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
     plan?: EnumPlanFieldUpdateOperationsInput | $Enums.Plan
-    customerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -3461,7 +3461,7 @@ export namespace Prisma {
     name?: SortOrder
     image?: SortOrder
     plan?: SortOrder
-    customerId?: SortOrder
+    stripeCustomerId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -3472,7 +3472,7 @@ export namespace Prisma {
     name?: SortOrder
     image?: SortOrder
     plan?: SortOrder
-    customerId?: SortOrder
+    stripeCustomerId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -3483,7 +3483,7 @@ export namespace Prisma {
     name?: SortOrder
     image?: SortOrder
     plan?: SortOrder
-    customerId?: SortOrder
+    stripeCustomerId?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
   }
@@ -3877,7 +3877,7 @@ export namespace Prisma {
     name?: string | null
     image?: string | null
     plan?: $Enums.Plan
-    customerId?: string | null
+    stripeCustomerId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -3888,7 +3888,7 @@ export namespace Prisma {
     name?: string | null
     image?: string | null
     plan?: $Enums.Plan
-    customerId?: string | null
+    stripeCustomerId?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
   }
@@ -3914,7 +3914,7 @@ export namespace Prisma {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
     plan?: EnumPlanFieldUpdateOperationsInput | $Enums.Plan
-    customerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -3924,7 +3924,7 @@ export namespace Prisma {
     name?: NullableStringFieldUpdateOperationsInput | string | null
     image?: NullableStringFieldUpdateOperationsInput | string | null
     plan?: EnumPlanFieldUpdateOperationsInput | $Enums.Plan
-    customerId?: NullableStringFieldUpdateOperationsInput | string | null
+    stripeCustomerId?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }

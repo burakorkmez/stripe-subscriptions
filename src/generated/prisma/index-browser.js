@@ -116,7 +116,7 @@ exports.Prisma.UserScalarFieldEnum = {
   name: 'name',
   image: 'image',
   plan: 'plan',
-  customerId: 'customerId',
+  stripeCustomerId: 'stripeCustomerId',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 };

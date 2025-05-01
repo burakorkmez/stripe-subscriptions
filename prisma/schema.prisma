@@ -31,7 +31,7 @@ model User {
   name String?
   image String?
   plan Plan @default(free)
-  customerId String? @unique //stripe customer ID needed to delete SubscriptionPeriod
+  stripeCustomerId String? @unique //stripe customer ID needed to delete SubscriptionPeriod
 
   Subscription Subscription?
 
