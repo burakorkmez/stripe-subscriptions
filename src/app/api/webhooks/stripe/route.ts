@@ -79,6 +79,7 @@ export async function POST(req: Request) {
                                 period: priceId === process.env.STRIPE_MONTHLY_PRICE_ID! ? "monthly" : "yearly",
                                 startDate: new Date(),
                                 endDate: endDate,
+                                
                             },
                             
                         });
@@ -89,6 +90,7 @@ export async function POST(req: Request) {
                             where: {id: user.id},
                             data: {
                                 plan: "premium",
+                                stripeCustomerId: customerId,
                             },
                         });
                     }else{
@@ -102,17 +104,22 @@ export async function POST(req: Request) {
 
         case "customer.subscription.deleted":
             const subscription = await stripe.subscriptions.retrieve((event.data.object as Stripe.Subscription).id);
-            const user = await prisma.user.findUnique({where: {stripeCustomerId: subscription.customer as string}});
+            const user = await prisma.user.findFirst({where: {stripeCustomerId: subscription.customer as string}});
+
+            console.log("----------BEGIN DELETE SUBSCRIPTION----------");
+            console.log("subscription.customer", subscription.customer);
 
             if(user){
+                console.log("User found for subscription deletion event", user);
                 await prisma.user.update({
                     where: { id: user.id },
-                    data: { plan: "free" },
+                    data: { plan: "free" , stripeCustomerId: null },
                 });
             }else{
                 console.log("User not found for subscription deletion event");
                 throw new Error("User not found for subscription deletion event");
             }        
+            console.log("----------END DELETE SUBSCRIPTION----------");
         break;
 
 
@@ -127,3 +134,4 @@ export async function POST(req: Request) {
   }
   return new Response("Webhook processed successfully", { status: 200 });
 }
+
