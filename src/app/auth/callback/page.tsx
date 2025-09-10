@@ -16,6 +16,7 @@ const Page = () => {
   });
 
 
+  
   useEffect(() => { 
     const paymentLink = localStorage.getItem("stripePaymentLink");
     if(data?.success && paymentLink && user?.email) {

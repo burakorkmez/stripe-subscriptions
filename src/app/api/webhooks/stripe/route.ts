@@ -26,6 +26,7 @@ export async function POST(req: Request) {
 
 
         case "checkout.session.completed":
+            console.log("----------BEGIN CHECKOUT SESSION COMPLETED----------");
             const session = await stripe.checkout.sessions.retrieve(
                 (event.data.object as Stripe.Checkout.Session).id,
                 {
@@ -34,6 +35,8 @@ export async function POST(req: Request) {
             );
             const customerId = session.customer as string;
             const customerDetails = session.customer_details;
+
+
 
             if( customerDetails?.email){
                 const user = await prisma.user.findUnique({where: {email: customerDetails.email } });

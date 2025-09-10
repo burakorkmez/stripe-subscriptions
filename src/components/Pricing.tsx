@@ -31,7 +31,8 @@ const pricingList: PricingProps[] = [
 		buttonText: "Get Started",
 		benefitList: ["1 Team member", "2 GB Storage", "Upto 4 pages", "Community support", "lorem ipsum dolor"],
 		href: "/api/auth/login",
-		billing: "/month",
+		billing: "",
+		paymentLink: "",
 	},
 	{
 		title: "Premium",
@@ -42,7 +43,7 @@ const pricingList: PricingProps[] = [
 		benefitList: ["4 Team member", "4 GB Storage", "Upto 6 pages", "Priority support", "lorem ipsum dolor"],
 		href: "/api/auth/login",
 		billing: "/month",
-		paymentLink: process.env.STRIPE_MONTHLY_PLAN,
+		paymentLink: process.env.STRIPE_MONTHLY_PLAN || "",
 	},
 	{
 		title: "Enterprise",
@@ -53,7 +54,7 @@ const pricingList: PricingProps[] = [
 		benefitList: ["10 Team member", "8 GB Storage", "Upto 10 pages", "Priority support", "lorem ipsum dolor"],
 		href: "/api/auth/login",
 		billing: "/year",
-		paymentLink: process.env.STRIPE_YEARLY_PLAN,
+		paymentLink: process.env.STRIPE_YEARLY_PLAN || "",
 	},
 ];
 

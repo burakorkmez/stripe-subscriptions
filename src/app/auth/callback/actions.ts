@@ -12,6 +12,11 @@ export async function checkAuthStatus() {
     }
 
     try {
+        
+        if (user?.email) {
+            console.log('Logging in user: ', user.email);
+        }
+        
         const existingUser = await prisma.user.findUnique({
             where: {
                 id: user.id,
@@ -29,6 +34,9 @@ export async function checkAuthStatus() {
                 },
             });
         }
+
+        
+
 
         return { success: true };
     } catch (error) {
